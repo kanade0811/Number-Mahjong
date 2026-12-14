@@ -185,6 +185,10 @@ body,
   height: 28px;
 }
 
+.tile.is-drawn {
+  margin-left: 10px;
+}
+
 .tile-river {
   width: 22px;
   height: 30px;
@@ -203,7 +207,6 @@ body,
 
 .drag-ghost {
   position: fixed;
-  transform: translate(-50%, -50%) scale(1.15);
   pointer-events: none;
   z-index: 999;
   opacity: 0.9;

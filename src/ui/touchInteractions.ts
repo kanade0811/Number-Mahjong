@@ -92,7 +92,10 @@ export function attachBoardInteractions(
       if (!dragging) return;
       dragging.isLongPressed = true;
       const ghost = tileEl.cloneNode(true) as HTMLElement;
+      const seatRotations = [0, -90, 180, 90];
+      const seatDeg = seatRotations[seatIndex] ?? 0;
       ghost.classList.add('drag-ghost');
+      ghost.style.transform = `translate(-50%, -50%) rotate(${seatDeg}deg) scale(1.15)`;
       ghost.style.left = `${e.clientX}px`;
       ghost.style.top = `${e.clientY}px`;
       document.body.appendChild(ghost);

@@ -9,6 +9,7 @@ export interface PlayerViewData {
 export interface BoardViewState {
   players: PlayerViewData[];
   currentTurn: number;
+  hasDrawn: boolean;
   deckCount: number;
   doraTiles: TileInstance[];
   warning: string | null;
@@ -16,11 +17,7 @@ export interface BoardViewState {
 
 const SEAT_POSITIONS = ['bottom', 'right', 'top', 'left'] as const;
 
-export function renderBoard(
-  container: HTMLElement,
-  state: BoardViewState,
-  onDraw: () => void
-): void {
+export function renderBoard(container: HTMLElement, state: BoardViewState): void {
   const warningHtml = state.warning
     ? `<div class="warning-banner">${state.warning}</div>`
     : '';
@@ -30,9 +27,10 @@ export function renderBoard(
       const pos = SEAT_POSITIONS[idx];
       const isTurn = idx === state.currentTurn;
       const handHtml = player.hand
-        .map((t) => {
+        .map((t, tileIdx) => {
           const isHorizontal = t.rotation === 90 || t.rotation === 270;
-          return `<div class="tile ${isHorizontal ? 'is-horizontal' : ''}" data-seat="${idx}" data-uid="${t.uid}">
+          const isDrawn = isTurn && state.hasDrawn && tileIdx === player.hand.length - 1;
+          return `<div class="tile ${isHorizontal ? 'is-horizontal' : ''} ${isDrawn ? 'is-drawn' : ''}" data-seat="${idx}" data-uid="${t.uid}">
               <span class="tile-label" style="transform: rotate(${t.rotation}deg)">${t.label}</span>
             </div>`;
         })
@@ -49,6 +47,9 @@ export function renderBoard(
 
       return `
         <section class="seat seat-${pos} ${isTurn ? 'is-turn' : ''}" data-seat="${idx}">
+          <div class="river" data-seat="${idx}">
+            ${riverHtml || '<span class="river-placeholder">河（ここにドラッグで打牌）</span>'}
+          </div>
           <div class="seat-header">
             <strong>${player.name}</strong>
             ${isTurn ? '<span class="turn-badge">手番</span>' : ''}
@@ -59,9 +60,6 @@ export function renderBoard(
               <button class="btn" type="button">リーチ</button>
               <button class="btn btn-accent" type="button">上がり</button>
             </div>
-          </div>
-          <div class="river" data-seat="${idx}">
-            ${riverHtml || '<span class="river-placeholder">河（ここにドラッグで打牌）</span>'}
           </div>
           <div class="hand" data-seat="${idx}">${handHtml}</div>
         </section>
@@ -84,7 +82,6 @@ export function renderBoard(
         <section class="center-table">
           <div class="center-info">
             <span>山: <strong>${state.deckCount}</strong> 枚</span>
-            <button class="btn btn-draw" id="btn-draw" type="button">ツモ</button>
           </div>
           <div class="dora-box">
             <span>ドラ表示:</span>
@@ -97,7 +94,4 @@ export function renderBoard(
       </main>
     </div>
   `;
-
-  const drawBtn = container.querySelector<HTMLButtonElement>('#btn-draw');
-  drawBtn?.addEventListener('click', onDraw);
 }
