@@ -14,6 +14,15 @@ body,
   color: #f8fafc;
   font-family: system-ui, -apple-system, sans-serif;
   user-select: none;
+  touch-action: none;
+}
+
+.board-viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .board {
@@ -21,10 +30,11 @@ body,
   width: 100%;
   height: 100%;
   display: grid;
-  grid-template-columns: 160px 1fr 160px;
-  grid-template-rows: 140px 1fr 140px;
+  grid-template-columns: 190px 1fr 190px;
+  grid-template-rows: 170px 1fr 170px;
   gap: 8px;
   padding: 8px;
+  transform-origin: center center;
 }
 
 .warning-banner {
@@ -48,9 +58,14 @@ body,
   justify-content: center;
   gap: 6px;
   background: rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.15);
   border-radius: 10px;
   padding: 6px;
+}
+
+.seat.is-turn {
+  border-color: #facc15;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
 }
 
 .seat-bottom {
@@ -79,8 +94,19 @@ body,
 .seat-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.turn-badge {
+  background: #facc15;
+  color: #1e293b;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
 }
 
 .seat-actions {
@@ -105,9 +131,36 @@ body,
   color: #1e293b;
 }
 
+.btn-draw {
+  background: #38bdf8;
+  color: #0f172a;
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.river {
+  width: 100%;
+  min-height: 36px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+  padding: 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.river-placeholder {
+  font-size: 11px;
+  opacity: 0.65;
+  margin: 0 auto;
+}
+
 .hand {
   display: flex;
-  gap: 3px;
+  align-items: center;
+  gap: 2px;
   flex-wrap: nowrap;
 }
 
@@ -124,6 +177,37 @@ body,
   justify-content: center;
   font-size: 16px;
   font-weight: 800;
+  cursor: pointer;
+}
+
+.tile.is-horizontal {
+  width: 40px;
+  height: 28px;
+}
+
+.tile-river {
+  width: 22px;
+  height: 30px;
+  font-size: 13px;
+}
+
+.tile-river.is-horizontal {
+  width: 30px;
+  height: 22px;
+}
+
+.tile-label {
+  display: inline-block;
+  pointer-events: none;
+}
+
+.drag-ghost {
+  position: fixed;
+  transform: translate(-50%, -50%) scale(1.15);
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.9;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
 }
 
 .center-table {
@@ -137,12 +221,13 @@ body,
   background: rgba(0, 0, 0, 0.16);
   border-radius: 12px;
   padding: 12px;
+  text-align: center;
 }
 
 .center-info {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   font-size: 14px;
 }
 
@@ -150,4 +235,9 @@ body,
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.center-hint {
+  font-size: 11px;
+  opacity: 0.78;
 }
